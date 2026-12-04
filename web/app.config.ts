@@ -10,7 +10,7 @@ export const config: AppConfig = {
     logoDark: import.meta.env.BASE_URL + 'logo-dark.svg',
     currency: 'EGP',
   },
-  theme: makeTheme({ primary: '#0f6e63', primaryDark: '#3cc3b0' }),   // solid colours only
+  theme: (() => { const t = makeTheme({ primary: '#0f6e63', primaryDark: '#3cc3b0', sidebar: '#ffffff', sidebarDark: '#10161c' }); t.light.background = '#f1f5f4'; t.light['sidebar-foreground'] = '#1f2d2b'; t.light.border = '#dbe4e2'; return t; })(),
   languages: { enabled: ['en', 'ar'], default: 'en' },                  // ['en'] or ['ar'] to lock a language
   modules: { leads: true, followups: true, quotes: true, reports: true }, // switch modules on/off
   roles: [

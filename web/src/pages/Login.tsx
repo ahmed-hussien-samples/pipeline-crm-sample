@@ -15,8 +15,8 @@ export function Login() {
   const [demo, setDemo] = useState<{ email: string; role: string }[]>([]);
   useEffect(() => { api('/public').then((p) => setDemo(p.demoUsers)).catch(() => {}); }, []);
   return (
-    <div className="flex min-h-full items-center justify-center p-4">
-      <div className="absolute end-3 top-3 flex gap-2">
+    <div className="grid min-h-full lg:grid-cols-[1fr_1.1fr]"><div className="relative flex items-center justify-center p-4">
+      <div className="absolute end-3 top-3 z-10 flex gap-2">
         {config.languages.enabled.length > 1 && <Button variant="outline" size="sm" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>{lang === 'en' ? 'العربية' : 'English'}</Button>}
         <Button variant="outline" size="sm" aria-label={t('theme')} onClick={toggle}>{mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</Button>
       </div>
@@ -40,5 +40,10 @@ export function Login() {
           </div>)}
       </Card>
     </div>
+    <div className="hidden flex-col justify-center gap-4 bg-primary p-12 text-primary-foreground lg:flex">
+      <p className="text-4xl font-extrabold leading-tight">{l({ en: 'Know who to call next.', ar: 'اعرف مين تكلمه بعد كده.' })}</p>
+      <div className="max-w-md space-y-2">{[['New', 38], ['Contacted', 30], ['Qualified', 22], ['Proposal', 14], ['Won', 8]].map(([k, w]) => (<div key={k as string} className="flex items-center gap-3 text-sm"><span className="w-20 shrink-0 opacity-90">{k}</span><div className="h-5 rounded bg-white/90" style={{ width: `${(w as number) * 2.4}%` }} /></div>))}</div>
+      <p className="text-sm opacity-80">{l({ en: 'Sample pipeline with made-up leads.', ar: 'نموذج قمع مبيعات ببيانات تجريبية.' })}</p>
+    </div></div>
   );
 }
